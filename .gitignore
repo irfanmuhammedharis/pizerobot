@@ -1,0 +1,28 @@
+# Secrets — never commit these
+.env
+
+# Vosk model (large binary — download with setup.sh)
+models/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+venv/
+.venv/
+
+# Logs
+*.log
+~/.pizerobot/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Google credentials
+*-creds.json
+service_account*.json

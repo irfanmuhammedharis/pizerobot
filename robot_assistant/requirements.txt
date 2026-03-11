@@ -1,0 +1,35 @@
+# =============================================================================
+# Pi Zero Voice Assistant Robot — Python dependencies
+# =============================================================================
+# Install on the Pi with:
+#   pip3 install -r robot_assistant/requirements.txt
+#
+# On Raspberry Pi Zero (armv6l) some wheels must be compiled from source.
+# Run  bash setup.sh  for a guided installation that handles this.
+# =============================================================================
+
+# --- Audio capture & playback ------------------------------------------------
+pyaudio>=0.2.13          # PyAudio wrapper around PortAudio
+pydub>=0.25.1            # MP3 → PCM conversion + playback helpers
+simpleaudio>=1.0.4       # Low-level PCM playback (optional, used as fallback)
+
+# --- Offline speech recognition (Vosk) ---------------------------------------
+vosk>=0.3.45             # Lightweight Kaldi-based ASR; Pi Zero uses the ~40 MB
+                         # small model. Download with: bash setup.sh --download-model
+
+# --- LLM (DeepSeek API) ------------------------------------------------------
+requests>=2.31.0         # HTTP client; lighter than httpx for Pi Zero
+
+# --- Google Cloud Text-to-Speech ---------------------------------------------
+google-cloud-texttospeech>=2.14.0
+
+# --- Offline TTS fallback -----------------------------------------------------
+pyttsx3>=2.90            # Uses eSpeak on Linux; no internet needed
+
+# --- GPIO (Raspberry Pi only) -------------------------------------------------
+# RPi.GPIO is only installable on armv6l/armv7l (Raspberry Pi hardware).
+# The conditional marker prevents installation failures on dev machines.
+RPi.GPIO>=0.7.1; platform_machine == "armv6l" or platform_machine == "armv7l"
+
+# --- Utilities ----------------------------------------------------------------
+python-dotenv>=1.0.0     # Loads .env into os.environ at startup
